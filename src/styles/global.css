@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.generated.css";
+@import "./mantle.css";
 
 /* トークン → Tailwind ユーティリティ（bg-bg, text-fg, text-muted, border-border …） */
 @theme inline {

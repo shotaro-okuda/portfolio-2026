@@ -1,4 +1,6 @@
 ---
+import DsDialog from '../components/mantle/DsDialog.tsx';
+import DsTabs from '../components/mantle/DsTabs.tsx';
 import Avatar from '../components/ui/Avatar.astro';
 import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
@@ -189,6 +191,26 @@ const sizes = Object.entries(primitive.fontSize);
         <Checkbox name="agree" label="プライバシーポリシーに同意する" />
         <div><Button type="submit">送信（デモ）</Button></div>
       </form>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="mb-4 text-2xl font-bold">Interactive（Mantle UI 試験導入）</h2>
+      <p class="mb-4 text-sm text-muted">
+        Dialog と Tabs は Mantle UI（unstyled）。見た目は自前のトークンで当てています。
+      </p>
+      <DsDialog client:visible label="ダイアログを開く" title="サンプルダイアログ">
+        <p>フォーカストラップ、Esc で閉じる、背景クリックで閉じる、が動作します。</p>
+      </DsDialog>
+      <div class="mt-8">
+        <DsTabs
+          client:visible
+          tabs={[
+            { header: '概要', content: '概要タブの内容です。' },
+            { header: '技術', content: '技術タブの内容です。' },
+            { header: '成果', content: '成果タブの内容です。' },
+          ]}
+        />
+      </div>
     </section>
 
     <section class="mt-12">

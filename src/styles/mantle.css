@@ -1,0 +1,112 @@
+/*
+ * Mantle UI（unstyled）部品の見た目。すべて --ds-* トークン経由で、ライト/ダークに追従する。
+ * 部品固有の値は src/tokens/components.ts の dialog / tabs に定義している。
+ */
+
+/* React 島で使うボタン（Button.astro の primary / md と同じ見た目） */
+.ds-react-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ds-button-padding-y) var(--ds-button-padding-x);
+  font: inherit;
+  font-size: var(--ds-button-font-size);
+  font-weight: var(--ds-button-font-weight);
+  line-height: var(--ds-line-height-tight);
+  color: var(--ds-button-primary-color);
+  cursor: pointer;
+  background: var(--ds-button-primary-background);
+  border: var(--ds-button-border-width) solid var(--ds-button-primary-border-color);
+  border-radius: var(--ds-button-radius);
+  transition: background var(--ds-transition-duration);
+}
+.ds-react-button:hover {
+  background: var(--ds-button-primary-hover-background);
+}
+
+/* Dialog */
+.ds-dialog__mask {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ds-space-4);
+  background: var(--ds-dialog-mask-background);
+}
+.ds-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--ds-dialog-width));
+  max-height: 90vh;
+  color: var(--ds-text-color);
+  background: var(--ds-dialog-background);
+  border: 1px solid var(--ds-dialog-border-color);
+  border-radius: var(--ds-dialog-radius);
+  box-shadow: var(--ds-dialog-shadow);
+}
+.ds-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  padding: var(--ds-dialog-padding);
+  border-bottom: 1px solid var(--ds-dialog-border-color);
+}
+.ds-dialog__title {
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-bold);
+}
+.ds-dialog__close {
+  display: inline-flex;
+  padding: var(--ds-space-2);
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ds-radius-md);
+}
+.ds-dialog__close:hover {
+  background: var(--ds-surface-hover-background);
+}
+.ds-dialog__close svg {
+  width: 1rem;
+  height: 1rem;
+}
+.ds-dialog__content {
+  padding: var(--ds-dialog-padding);
+  overflow-y: auto;
+}
+
+/* Tabs */
+.ds-tabs__nav {
+  display: flex;
+  gap: var(--ds-space-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--ds-tabs-border-color);
+}
+.ds-tabs__inkbar {
+  display: none;
+}
+.ds-tabs__action {
+  display: inline-block;
+  padding: var(--ds-tabs-padding-y) var(--ds-tabs-padding-x);
+  margin-bottom: -1px;
+  color: var(--ds-tabs-color);
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.ds-tabs__action:hover {
+  color: var(--ds-tabs-active-color);
+}
+.ds-tabs__tab[data-selected="true"] .ds-tabs__action {
+  color: var(--ds-tabs-active-color);
+  border-bottom-color: var(--ds-tabs-active-border-color);
+}
+.ds-tabs__content {
+  padding-block: var(--ds-space-4);
+  color: var(--ds-text-color);
+}

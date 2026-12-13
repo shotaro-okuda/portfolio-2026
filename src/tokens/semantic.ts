@@ -17,8 +17,8 @@ export const semanticCommon = {
 
 export const semanticLight = {
   primary: {
-    color: '{indigo.600}',
-    hoverColor: '{indigo.700}',
+    color: '{indigo.700}',
+    hoverColor: '{indigo.600}',
     activeColor: '{indigo.800}',
     contrastColor: '#ffffff',
     subtleBackground: '{indigo.50}',
@@ -51,8 +51,8 @@ export const semanticLight = {
 
 export const semanticDark = {
   primary: {
-    color: '{indigo.400}',
-    hoverColor: '{indigo.300}',
+    color: '{indigo.300}',
+    hoverColor: '{indigo.400}',
     activeColor: '{indigo.200}',
     contrastColor: '{zinc.950}',
     subtleBackground: '{indigo.950}',
