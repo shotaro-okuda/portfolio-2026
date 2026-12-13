@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "./tokens.generated.css";
+
+/* トークン → Tailwind ユーティリティ（bg-bg, text-fg, text-muted, border-border …） */
+@theme inline {
+  --color-bg: var(--ds-surface-background);
+  --color-raised: var(--ds-surface-raised);
+  --color-sunken: var(--ds-surface-sunken);
+  --color-border: var(--ds-surface-border-color);
+  --color-fg: var(--ds-text-color);
+  --color-muted: var(--ds-text-muted-color);
+  --color-primary: var(--ds-primary-color);
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+}
+
+@layer base {
+  html {
+    background: var(--ds-surface-background);
+    color: var(--ds-text-color);
+    font-family: var(--ds-font-sans);
+    line-height: var(--ds-line-height-normal);
+  }
+
+  :focus-visible {
+    outline: var(--ds-focus-ring-width) var(--ds-focus-ring-style) var(--ds-focus-ring-color);
+    outline-offset: var(--ds-focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}

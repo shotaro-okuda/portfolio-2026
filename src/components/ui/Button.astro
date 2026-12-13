@@ -1,0 +1,99 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'size'> {
+  variant?: 'primary' | 'secondary' | 'text';
+  size?: 'sm' | 'md' | 'lg';
+  /** 指定すると <a>、なければ <button> */
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  disabled,
+  class: className,
+  ...rest
+} = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  class:list={['ds-button', className]}
+  data-variant={variant}
+  data-size={size}
+  href={href}
+  type={href ? undefined : type}
+  disabled={href ? undefined : disabled}
+  aria-disabled={disabled ? 'true' : undefined}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  .ds-button {
+    --_bg: var(--ds-button-primary-background);
+    --_bg-hover: var(--ds-button-primary-hover-background);
+    --_bg-active: var(--ds-button-primary-active-background);
+    --_border: var(--ds-button-primary-border-color);
+    --_border-hover: var(--ds-button-primary-hover-border-color);
+    --_border-active: var(--ds-button-primary-active-border-color);
+    --_color: var(--ds-button-primary-color);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-button-gap);
+    padding: var(--ds-button-padding-y) var(--ds-button-padding-x);
+    font-family: inherit;
+    font-size: var(--ds-button-font-size);
+    font-weight: var(--ds-button-font-weight);
+    line-height: var(--ds-line-height-tight);
+    text-decoration: none;
+    cursor: pointer;
+    color: var(--_color);
+    background: var(--_bg);
+    border: var(--ds-button-border-width) solid var(--_border);
+    border-radius: var(--ds-button-radius);
+    transition:
+      background var(--ds-transition-duration),
+      border-color var(--ds-transition-duration);
+  }
+  .ds-button:hover { background: var(--_bg-hover); border-color: var(--_border-hover); }
+  .ds-button:active { background: var(--_bg-active); border-color: var(--_border-active); }
+  .ds-button:disabled,
+  .ds-button[aria-disabled='true'] { opacity: 0.5; pointer-events: none; }
+
+  .ds-button[data-variant='secondary'] {
+    --_bg: var(--ds-button-secondary-background);
+    --_bg-hover: var(--ds-button-secondary-hover-background);
+    --_bg-active: var(--ds-button-secondary-active-background);
+    --_border: var(--ds-button-secondary-border-color);
+    --_border-hover: var(--ds-button-secondary-hover-border-color);
+    --_border-active: var(--ds-button-secondary-active-border-color);
+    --_color: var(--ds-button-secondary-color);
+  }
+  .ds-button[data-variant='text'] {
+    --_bg: var(--ds-button-text-background);
+    --_bg-hover: var(--ds-button-text-hover-background);
+    --_bg-active: var(--ds-button-text-active-background);
+    --_border: var(--ds-button-text-border-color);
+    --_border-hover: var(--ds-button-text-hover-border-color);
+    --_border-active: var(--ds-button-text-active-border-color);
+    --_color: var(--ds-button-text-color);
+  }
+
+  .ds-button[data-size='sm'] {
+    padding: var(--ds-button-sm-padding-y) var(--ds-button-sm-padding-x);
+    font-size: var(--ds-button-sm-font-size);
+  }
+  .ds-button[data-size='lg'] {
+    padding: var(--ds-button-lg-padding-y) var(--ds-button-lg-padding-x);
+    font-size: var(--ds-button-lg-font-size);
+  }
+</style>

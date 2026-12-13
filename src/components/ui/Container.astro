@@ -1,0 +1,10 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['mx-auto w-full px-6', className]} style="max-width: var(--ds-container-max)">
+  <slot />
+</div>

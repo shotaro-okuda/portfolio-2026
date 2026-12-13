@@ -1,0 +1,41 @@
+---
+interface Props {
+  title?: string;
+  href?: string;
+  class?: string;
+}
+
+const { title, href, class: className } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class:list={['ds-card', className]} href={href} data-interactive={href ? '' : undefined}>
+  {title && <h3 class="ds-card__title">{title}</h3>}
+  <div class="ds-card__body"><slot /></div>
+  <slot name="footer" />
+</Tag>
+
+<style>
+  .ds-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-card-gap);
+    padding: var(--ds-card-padding);
+    color: inherit;
+    text-decoration: none;
+    background: var(--ds-card-background);
+    border: 1px solid var(--ds-card-border-color);
+    border-radius: var(--ds-card-radius);
+    box-shadow: var(--ds-card-shadow);
+    transition: box-shadow var(--ds-transition-duration);
+  }
+  .ds-card[data-interactive]:hover { box-shadow: var(--ds-card-hover-shadow); }
+  .ds-card__title {
+    margin: 0;
+    font-size: var(--ds-card-title-font-size);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-line-height-tight);
+    color: var(--ds-card-title-color);
+  }
+  .ds-card__body { color: var(--ds-card-body-color); }
+</style>

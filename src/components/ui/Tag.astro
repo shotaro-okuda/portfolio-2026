@@ -1,0 +1,27 @@
+---
+interface Props {
+  severity?: 'neutral' | 'primary' | 'success' | 'danger';
+}
+
+const { severity = 'neutral' } = Astro.props;
+---
+
+<span class="ds-tag" data-severity={severity}><slot /></span>
+
+<style>
+  .ds-tag {
+    --_bg: var(--ds-tag-neutral-background);
+    --_color: var(--ds-tag-neutral-color);
+    display: inline-block;
+    padding: var(--ds-tag-padding-y) var(--ds-tag-padding-x);
+    font-size: var(--ds-tag-font-size);
+    font-weight: var(--ds-tag-font-weight);
+    line-height: var(--ds-line-height-tight);
+    color: var(--_color);
+    background: var(--_bg);
+    border-radius: var(--ds-tag-radius);
+  }
+  .ds-tag[data-severity='primary'] { --_bg: var(--ds-tag-primary-background); --_color: var(--ds-tag-primary-color); }
+  .ds-tag[data-severity='success'] { --_bg: var(--ds-tag-success-background); --_color: var(--ds-tag-success-color); }
+  .ds-tag[data-severity='danger'] { --_bg: var(--ds-tag-danger-background); --_color: var(--ds-tag-danger-color); }
+</style>
