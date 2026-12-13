@@ -1,15 +1,24 @@
 ---
 import Button from '../components/ui/Button.astro';
-import Container from '../components/ui/Container.astro';
+import Footer from '../components/ui/Footer.astro';
+import Header from '../components/ui/Header.astro';
+import Hero from '../components/ui/Hero.astro';
+import { site } from '../config/site';
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Portfolio 2026">
-  <Container class="py-24">
-    <h1 class="text-5xl font-bold">Portfolio 2026</h1>
-    <p class="mt-4 text-muted">制作中です。デザインシステムは下のリンクから確認できます。</p>
-    <div class="mt-8">
-      <Button href="/styleguide">スタイルガイドを見る</Button>
-    </div>
-  </Container>
+<Base title={site.name}>
+  <Header siteName={site.name} nav={site.nav} />
+  <main id="main">
+    <Hero
+      eyebrow="Portfolio"
+      title="制作中です"
+      description="このサイトは現在構築中です。デザインシステムはスタイルガイドで確認できます。"
+    >
+      <Fragment slot="actions">
+        <Button href="/styleguide" size="lg">スタイルガイドを見る</Button>
+      </Fragment>
+    </Hero>
+  </main>
+  <Footer name={site.name} links={site.social} />
 </Base>

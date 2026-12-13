@@ -1,9 +1,24 @@
 ---
+import Avatar from '../components/ui/Avatar.astro';
 import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
+import Checkbox from '../components/ui/Checkbox.astro';
 import Container from '../components/ui/Container.astro';
+import Divider from '../components/ui/Divider.astro';
+import Footer from '../components/ui/Footer.astro';
+import FormField from '../components/ui/FormField.astro';
+import Header from '../components/ui/Header.astro';
+import Hero from '../components/ui/Hero.astro';
+import Icon from '../components/ui/Icon.astro';
+import Input from '../components/ui/Input.astro';
+import { icons } from '../components/ui/icons.ts';
+import Link from '../components/ui/Link.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
 import Tag from '../components/ui/Tag.astro';
-import ThemeToggle from '../components/ui/ThemeToggle.astro';
+import Textarea from '../components/ui/Textarea.astro';
+import Timeline from '../components/ui/Timeline.astro';
+import TimelineItem from '../components/ui/TimelineItem.astro';
+import { site } from '../config/site';
 import Base from '../layouts/Base.astro';
 import { primitive } from '../tokens/index.ts';
 
@@ -36,11 +51,10 @@ const sizes = Object.entries(primitive.fontSize);
 ---
 
 <Base title="Style Guide | Portfolio 2026">
+  <Header siteName={site.name} nav={site.nav} />
+  <main id="main">
   <Container class="py-12">
-    <header class="flex items-center justify-between">
-      <h1 class="text-4xl font-bold">Style Guide</h1>
-      <ThemeToggle />
-    </header>
+    <h1 class="text-4xl font-bold">Style Guide</h1>
     <p class="mt-2 text-muted">
       トークンは 3 層構造: primitive → semantic → component。すべて CSS 変数（--ds-*）。
     </p>
@@ -121,5 +135,76 @@ const sizes = Object.entries(primitive.fontSize);
         </Card>
       </div>
     </section>
+
+    <section class="mt-12">
+      <h2 class="mb-4 text-2xl font-bold">Link / Icon</h2>
+      <p>
+        <Link href="#">内部リンク</Link> ・
+        <Link href="https://example.com" external>外部リンク</Link>
+      </p>
+      <div class="mt-3 flex flex-wrap gap-4 text-muted">
+        {Object.keys(icons).map((name) => (
+          <div class="flex flex-col items-center gap-1 text-xs">
+            <Icon name={name as keyof typeof icons} size={24} />
+            {name}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="mb-4 text-2xl font-bold">Avatar / Divider</h2>
+      <div class="flex items-center gap-3">
+        <Avatar name="Taro" size="sm" />
+        <Avatar name="Taro" />
+        <Avatar name="Taro" size="lg" />
+      </div>
+      <Divider />
+    </section>
+
+    <section class="mt-12">
+      <h2 class="mb-4 text-2xl font-bold">Timeline</h2>
+      <Timeline>
+        <TimelineItem date="2024 – 現在" title="ポジション名（仮）">担当した内容の説明がここに入ります。</TimelineItem>
+        <TimelineItem date="2021 – 2024" title="ポジション名（仮）">担当した内容の説明がここに入ります。</TimelineItem>
+        <TimelineItem date="2019 – 2021" title="ポジション名（仮）">担当した内容の説明がここに入ります。</TimelineItem>
+      </Timeline>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="mb-4 text-2xl font-bold">Form</h2>
+      <form class="grid max-w-md gap-4" onsubmit="return false">
+        <FormField id="sg-name" label="お名前" required>
+          <Input id="sg-name" name="name" placeholder="山田 太郎" required />
+        </FormField>
+        <FormField id="sg-email" label="メールアドレス" hint="返信先として使います。" required>
+          <Input id="sg-email" name="email" type="email" aria-describedby="sg-email-hint" required />
+        </FormField>
+        <FormField id="sg-bad" label="エラー状態" error="入力内容を確認してください。">
+          <Input id="sg-bad" name="bad" invalid aria-describedby="sg-bad-error" />
+        </FormField>
+        <FormField id="sg-msg" label="メッセージ">
+          <Textarea id="sg-msg" name="message" />
+        </FormField>
+        <Checkbox name="agree" label="プライバシーポリシーに同意する" />
+        <div><Button type="submit">送信（デモ）</Button></div>
+      </form>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="mb-4 text-2xl font-bold">SectionHeading</h2>
+      <SectionHeading eyebrow="Works" title="制作実績" description="見出しと補足文の組み合わせです。" />
+    </section>
   </Container>
+
+  <div class="mt-12 border-t border-border">
+    <Hero eyebrow="Hero" title="見出しのサンプルテキストが入ります" description="説明文のサンプルです。">
+      <Fragment slot="actions">
+        <Button size="lg">Primary</Button>
+        <Button size="lg" variant="secondary">Secondary</Button>
+      </Fragment>
+    </Hero>
+  </div>
+  </main>
+  <Footer name={site.name} links={[{ label: 'GitHub', href: 'https://example.com', icon: 'github' }]} />
 </Base>

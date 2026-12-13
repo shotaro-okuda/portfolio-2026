@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  /** 外部リンク: 新しいタブで開き、rel を安全側に設定する */
+  external?: boolean;
+}
+
+const { href, external = false, class: className, ...rest } = Astro.props;
+---
+
+<a
+  class:list={['ds-link', className]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  {...rest}
+>
+  <slot />
+  {external && <Icon name="external" size={14} />}
+  {external && <span class="sr-only">（新しいタブで開きます）</span>}
+</a>
+
+<style>
+  .ds-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    color: var(--ds-link-color);
+    text-underline-offset: var(--ds-link-underline-offset);
+    transition: color var(--ds-transition-duration);
+  }
+  .ds-link:hover { color: var(--ds-link-hover-color); }
+</style>

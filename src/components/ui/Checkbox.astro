@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'input'>, 'type'> {
+  label: string;
+}
+
+const { label, class: className, ...rest } = Astro.props;
+---
+
+<label class:list={['ds-checkbox', className]}>
+  <input type="checkbox" {...rest} />
+  <span>{label}</span>
+</label>
+
+<style>
+  .ds-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-checkbox-gap);
+    cursor: pointer;
+  }
+  .ds-checkbox input {
+    flex: none;
+    width: var(--ds-checkbox-size);
+    height: var(--ds-checkbox-size);
+    margin: 0;
+    accent-color: var(--ds-checkbox-accent-color);
+    cursor: inherit;
+  }
+</style>

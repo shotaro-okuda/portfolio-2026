@@ -1,0 +1,54 @@
+---
+interface Props {
+  title: string;
+  /** 表示用の期間（例: 2024 – 現在） */
+  date: string;
+}
+
+const { title, date } = Astro.props;
+---
+
+<li class="ds-timeline-item">
+  <p class="ds-timeline-item__date">{date}</p>
+  <h3 class="ds-timeline-item__title">{title}</h3>
+  <div class="ds-timeline-item__body"><slot /></div>
+</li>
+
+<style>
+  .ds-timeline-item {
+    --_marker: var(--ds-timeline-marker-size);
+    position: relative;
+    padding-left: calc(var(--_marker) + var(--ds-space-4));
+  }
+  .ds-timeline-item::before {
+    position: absolute;
+    top: 0.45rem;
+    bottom: calc(var(--ds-timeline-gap) * -1);
+    left: calc(var(--_marker) / 2 - 1px);
+    width: 2px;
+    content: '';
+    background: var(--ds-timeline-line-color);
+  }
+  .ds-timeline-item:last-child::before { display: none; }
+  .ds-timeline-item::after {
+    position: absolute;
+    top: 0.3rem;
+    left: 0;
+    width: var(--_marker);
+    height: var(--_marker);
+    content: '';
+    background: var(--ds-timeline-marker-color);
+    border-radius: var(--ds-radius-full);
+  }
+  .ds-timeline-item__date {
+    margin: 0;
+    font-size: var(--ds-timeline-date-font-size);
+    color: var(--ds-timeline-date-color);
+  }
+  .ds-timeline-item__title {
+    margin: 0;
+    font-size: var(--ds-timeline-title-font-size);
+    font-weight: var(--ds-font-weight-bold);
+  }
+  .ds-timeline-item__body { color: var(--ds-timeline-body-color); }
+</style>

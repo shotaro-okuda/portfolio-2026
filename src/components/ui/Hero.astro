@@ -1,0 +1,52 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  description?: string;
+}
+
+const { title, eyebrow, description } = Astro.props;
+---
+
+<section class="ds-hero">
+  <Container>
+    <div class="ds-hero__inner">
+      {eyebrow && <p class="ds-hero__eyebrow">{eyebrow}</p>}
+      <h1 class="ds-hero__title">{title}</h1>
+      {description && <p class="ds-hero__description">{description}</p>}
+      <div class="ds-hero__actions"><slot name="actions" /></div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .ds-hero { padding-block: var(--ds-hero-padding-y); }
+  .ds-hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ds-hero-gap);
+  }
+  .ds-hero__eyebrow {
+    margin: 0;
+    font-weight: var(--ds-font-weight-medium);
+    color: var(--ds-hero-eyebrow-color);
+  }
+  .ds-hero__title {
+    margin: 0;
+    max-width: 20ch;
+    font-size: clamp(2rem, 6vw, var(--ds-hero-title-font-size));
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-line-height-tight);
+  }
+  .ds-hero__description {
+    margin: 0;
+    max-width: 40rem;
+    font-size: var(--ds-hero-description-font-size);
+    color: var(--ds-hero-description-color);
+  }
+  .ds-hero__actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-3); }
+  .ds-hero__actions:empty { display: none; }
+</style>

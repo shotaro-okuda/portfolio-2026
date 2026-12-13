@@ -1,0 +1,35 @@
+---
+interface Props {
+  /** 画像がなければ name の頭文字を表示 */
+  src?: string;
+  name: string;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { src, name, size = 'md' } = Astro.props;
+const initial = Array.from(name.trim())[0]?.toUpperCase() ?? '';
+---
+
+{src
+  ? <img class="ds-avatar" data-size={size} src={src} alt={name} loading="lazy" decoding="async" />
+  : <span class="ds-avatar" data-size={size} role="img" aria-label={name}>{initial}</span>}
+
+<style>
+  .ds-avatar {
+    --_size: var(--ds-avatar-md);
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--_size);
+    height: var(--_size);
+    font-size: calc(var(--_size) * 0.4);
+    font-weight: var(--ds-avatar-font-weight);
+    color: var(--ds-avatar-color);
+    object-fit: cover;
+    background: var(--ds-avatar-background);
+    border-radius: var(--ds-radius-full);
+  }
+  .ds-avatar[data-size='sm'] { --_size: var(--ds-avatar-sm); }
+  .ds-avatar[data-size='lg'] { --_size: var(--ds-avatar-lg); }
+</style>

@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'input'> {
+  /** エラー状態の見た目と aria-invalid */
+  invalid?: boolean;
+}
+
+const { invalid = false, class: className, ...rest } = Astro.props;
+---
+
+<input class:list={['ds-input', className]} aria-invalid={invalid ? 'true' : undefined} {...rest} />
+
+<style>
+  .ds-input {
+    width: 100%;
+    padding: var(--ds-input-padding-y) var(--ds-input-padding-x);
+    font: inherit;
+    font-size: var(--ds-input-font-size);
+    color: var(--ds-input-color);
+    background: var(--ds-input-background);
+    border: 1px solid var(--ds-input-border-color);
+    border-radius: var(--ds-input-radius);
+    transition: border-color var(--ds-transition-duration);
+  }
+  .ds-input::placeholder { color: var(--ds-input-placeholder-color); }
+  .ds-input:hover { border-color: var(--ds-input-hover-border-color); }
+  .ds-input:focus-visible { border-color: var(--ds-input-focus-border-color); }
+  .ds-input[aria-invalid='true'] { border-color: var(--ds-input-invalid-border-color); }
+  .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }
+</style>

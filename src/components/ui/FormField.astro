@@ -1,0 +1,33 @@
+---
+interface Props {
+  /** 中の入力要素の id。label の for と、ヒント/エラーの id の元になる */
+  id: string;
+  label: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+}
+
+const { id, label, hint, error, required = false } = Astro.props;
+---
+
+<div class="ds-field">
+  <label class="ds-field__label" for={id}>
+    {label}{required && <span aria-hidden="true"> *</span>}
+  </label>
+  <slot />
+  {hint && <p class="ds-field__hint" id={`${id}-hint`}>{hint}</p>}
+  {error && <p class="ds-field__error" id={`${id}-error`} role="alert">{error}</p>}
+</div>
+
+<style>
+  .ds-field { display: flex; flex-direction: column; gap: var(--ds-form-field-gap); }
+  .ds-field__label {
+    font-size: var(--ds-form-field-label-font-size);
+    font-weight: var(--ds-form-field-label-font-weight);
+    color: var(--ds-form-field-label-color);
+  }
+  .ds-field__hint, .ds-field__error { margin: 0; font-size: var(--ds-font-size-sm); }
+  .ds-field__hint { color: var(--ds-form-field-hint-color); }
+  .ds-field__error { color: var(--ds-form-field-error-color); }
+</style>

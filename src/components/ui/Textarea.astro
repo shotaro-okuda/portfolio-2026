@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'textarea'> {
+  invalid?: boolean;
+}
+
+const { invalid = false, rows = 5, class: className, ...rest } = Astro.props;
+---
+
+<textarea
+  class:list={['ds-textarea', className]}
+  rows={rows}
+  aria-invalid={invalid ? 'true' : undefined}
+  {...rest}
+></textarea>
+
+<style>
+  .ds-textarea {
+    width: 100%;
+    padding: var(--ds-input-padding-y) var(--ds-input-padding-x);
+    font: inherit;
+    font-size: var(--ds-input-font-size);
+    color: var(--ds-input-color);
+    resize: vertical;
+    background: var(--ds-input-background);
+    border: 1px solid var(--ds-input-border-color);
+    border-radius: var(--ds-input-radius);
+    transition: border-color var(--ds-transition-duration);
+  }
+  .ds-textarea::placeholder { color: var(--ds-input-placeholder-color); }
+  .ds-textarea:hover { border-color: var(--ds-input-hover-border-color); }
+  .ds-textarea:focus-visible { border-color: var(--ds-input-focus-border-color); }
+  .ds-textarea[aria-invalid='true'] { border-color: var(--ds-input-invalid-border-color); }
+  .ds-textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+</style>
