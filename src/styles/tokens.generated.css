@@ -313,6 +313,14 @@
   --ds-input-padding-x: var(--ds-space-3);
   --ds-input-padding-y: var(--ds-space-2);
   --ds-input-font-size: var(--ds-font-size-base);
+  --ds-prose-line-height: 1.8;
+  --ds-prose-gap: var(--ds-space-4);
+  --ds-prose-heading-margin: var(--ds-space-10);
+  --ds-prose-h2-font-size: var(--ds-font-size-2xl);
+  --ds-prose-h3-font-size: var(--ds-font-size-xl);
+  --ds-prose-link-color: var(--ds-primary-color);
+  --ds-prose-quote-border-color: var(--ds-primary-color);
+  --ds-prose-code-background: var(--ds-surface-sunken);
   --ds-checkbox-size: 1.125rem;
   --ds-checkbox-accent-color: var(--ds-primary-color);
   --ds-checkbox-gap: var(--ds-space-2);

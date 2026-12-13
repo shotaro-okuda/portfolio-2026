@@ -3,7 +3,7 @@ export const site = {
   name: 'Portfolio 2026',
   nav: [
     { label: 'About', href: '/#about' },
-    { label: 'Works', href: '/#works' },
+    { label: 'Works', href: '/works/' },
     { label: 'Contact', href: '/#contact' },
   ],
   /** 例: { label: 'GitHub', href: 'https://github.com/...', icon: 'github' } */

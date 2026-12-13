@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Card from '../../components/ui/Card.astro';
+import Container from '../../components/ui/Container.astro';
+import Footer from '../../components/ui/Footer.astro';
+import Header from '../../components/ui/Header.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import Tag from '../../components/ui/Tag.astro';
+import { site } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+
+const works = (await getCollection('works', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title={`Works | ${site.name}`} description="制作実績の一覧">
+  <Header siteName={site.name} nav={site.nav} />
+  <main id="main">
+    <Container class="py-16">
+      <SectionHeading level={2} eyebrow="Works" title="制作実績" description="これまでに取り組んだ仕事とプロジェクトです。" />
+
+      {works.length === 0
+        ? <p class="text-muted">実績は準備中です。</p>
+        : (
+          <ul class="grid list-none gap-4 p-0 sm:grid-cols-2">
+            {works.map((work) => (
+              <li>
+                <Card title={work.data.title} href={`/works/${work.id}/`} class="h-full">
+                  <p class="m-0">{work.data.summary}</p>
+                  <div slot="footer" class="flex flex-wrap items-center gap-2">
+                    {work.data.tags.map((tag) => <Tag severity="primary">{tag}</Tag>)}
+                    <time class="ml-auto text-xs text-muted" datetime={work.data.date.toISOString()}>
+                      {work.data.date.getFullYear()}.{String(work.data.date.getMonth() + 1).padStart(2, '0')}
+                    </time>
+                  </div>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        )}
+    </Container>
+  </main>
+  <Footer name={site.name} links={site.social} />
+</Base>

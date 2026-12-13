@@ -1,0 +1,50 @@
+<div class="ds-prose"><slot /></div>
+
+<style>
+  .ds-prose {
+    max-width: 44rem;
+    line-height: var(--ds-prose-line-height);
+  }
+  .ds-prose :global(> * + *) { margin-top: var(--ds-prose-gap); }
+  .ds-prose :global(h2) {
+    margin-top: var(--ds-prose-heading-margin);
+    font-size: var(--ds-prose-h2-font-size);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-line-height-tight);
+  }
+  .ds-prose :global(h3) {
+    margin-top: var(--ds-prose-gap);
+    font-size: var(--ds-prose-h3-font-size);
+    font-weight: var(--ds-font-weight-bold);
+  }
+  .ds-prose :global(a) {
+    color: var(--ds-prose-link-color);
+    text-underline-offset: 0.2em;
+  }
+  .ds-prose :global(ul), .ds-prose :global(ol) { padding-left: 1.5em; }
+  .ds-prose :global(ul) { list-style: disc; }
+  .ds-prose :global(ol) { list-style: decimal; }
+  .ds-prose :global(li + li) { margin-top: var(--ds-space-1); }
+  .ds-prose :global(blockquote) {
+    padding: var(--ds-space-2) var(--ds-space-4);
+    color: var(--ds-text-muted-color);
+    border-left: 3px solid var(--ds-prose-quote-border-color);
+  }
+  .ds-prose :global(:not(pre) > code) {
+    padding: 0.1em 0.35em;
+    font-family: var(--ds-font-mono);
+    font-size: 0.9em;
+    background: var(--ds-prose-code-background);
+    border-radius: var(--ds-radius-sm);
+  }
+  .ds-prose :global(pre) {
+    padding: var(--ds-space-4);
+    overflow-x: auto;
+    font-family: var(--ds-font-mono);
+    font-size: var(--ds-font-size-sm);
+    background: var(--ds-prose-code-background);
+    border-radius: var(--ds-radius-md);
+  }
+  .ds-prose :global(img) { max-width: 100%; height: auto; border-radius: var(--ds-radius-md); }
+  .ds-prose :global(hr) { border: 0; border-top: 1px solid var(--ds-divider-color); }
+</style>

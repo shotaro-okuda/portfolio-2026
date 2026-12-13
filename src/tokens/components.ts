@@ -150,6 +150,16 @@ export const components = {
     paddingY: '{space.2}',
     fontSize: '{fontSize.base}',
   },
+  prose: {
+    lineHeight: '1.8',
+    gap: '{space.4}',
+    headingMargin: '{space.10}',
+    h2FontSize: '{fontSize.2xl}',
+    h3FontSize: '{fontSize.xl}',
+    linkColor: '{primary.color}',
+    quoteBorderColor: '{primary.color}',
+    codeBackground: '{surface.sunken}',
+  },
   checkbox: {
     size: '1.125rem',
     accentColor: '{primary.color}',

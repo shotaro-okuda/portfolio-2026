@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import Button from '../../components/ui/Button.astro';
+import Container from '../../components/ui/Container.astro';
+import Divider from '../../components/ui/Divider.astro';
+import Footer from '../../components/ui/Footer.astro';
+import Header from '../../components/ui/Header.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Link from '../../components/ui/Link.astro';
+import Prose from '../../components/ui/Prose.astro';
+import Tag from '../../components/ui/Tag.astro';
+import { site } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works', ({ data }) => !data.draft);
+  return works.map((work) => ({ params: { id: work.id }, props: { work } }));
+}
+
+const { work } = Astro.props;
+const { Content } = await render(work);
+const { title, summary, date, role, tags, url, repo } = work.data;
+const dateLabel = `${date.getFullYear()}年${date.getMonth() + 1}月`;
+---
+
+<Base title={`${title} | ${site.name}`} description={summary}>
+  <Header siteName={site.name} nav={site.nav} />
+  <main id="main">
+    <Container class="py-16">
+      <p class="m-0 text-sm">
+        <Link href="/works/">← 実績一覧へ</Link>
+      </p>
+
+      <article class="mt-6">
+        <header>
+          <h1 class="m-0 text-4xl font-bold leading-tight">{title}</h1>
+          <p class="mt-3 text-muted">{summary}</p>
+          <dl class="mt-6 grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">
+            <dt class="text-muted">公開</dt>
+            <dd class="m-0"><time datetime={date.toISOString()}>{dateLabel}</time></dd>
+            <dt class="text-muted">役割</dt>
+            <dd class="m-0">{role}</dd>
+            {tags.length > 0 && (
+              <>
+                <dt class="text-muted">技術</dt>
+                <dd class="m-0 flex flex-wrap gap-2">
+                  {tags.map((tag) => <Tag severity="primary">{tag}</Tag>)}
+                </dd>
+              </>
+            )}
+          </dl>
+          {(url || repo) && (
+            <div class="mt-6 flex flex-wrap gap-3">
+              {url && (
+                <Button href={url} target="_blank" rel="noopener noreferrer">
+                  サイトを見る <Icon name="external" size={16} />
+                </Button>
+              )}
+              {repo && (
+                <Button href={repo} variant="secondary" target="_blank" rel="noopener noreferrer">
+                  <Icon name="github" size={16} /> リポジトリ
+                </Button>
+              )}
+            </div>
+          )}
+        </header>
+
+        <Divider />
+
+        <Prose><Content /></Prose>
+      </article>
+    </Container>
+  </main>
+  <Footer name={site.name} links={site.social} />
+</Base>
