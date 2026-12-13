@@ -7,7 +7,20 @@ import ThemeToggle from '../components/ui/ThemeToggle.astro';
 import Base from '../layouts/Base.astro';
 import { primitive } from '../tokens/index.ts';
 
-const palettes = ['zinc', 'indigo', 'red', 'green'] as const;
+const palettes = [
+  'zinc',
+  'slate',
+  'red',
+  'orange',
+  'yellow',
+  'green',
+  'teal',
+  'cyan',
+  'blue',
+  'indigo',
+  'purple',
+  'pink',
+] as const;
 const semanticSwatches = [
   ['primary-color', 'primary'],
   ['primary-hover-color', 'primary hover'],
