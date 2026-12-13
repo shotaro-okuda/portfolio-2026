@@ -160,6 +160,23 @@ export const components = {
     quoteBorderColor: '{primary.color}',
     codeBackground: '{surface.sunken}',
   },
+  dialog: {
+    width: '32rem',
+    padding: '{space.5}',
+    radius: '{radius.lg}',
+    background: '{surface.raised}',
+    borderColor: '{surface.borderColor}',
+    shadow: '{shadow.md}',
+    maskBackground: 'rgb(0 0 0 / 0.5)',
+  },
+  tabs: {
+    paddingX: '{space.4}',
+    paddingY: '{space.2}',
+    borderColor: '{surface.borderColor}',
+    color: '{text.mutedColor}',
+    activeColor: '{text.color}',
+    activeBorderColor: '{primary.color}',
+  },
   checkbox: {
     size: '1.125rem',
     accentColor: '{primary.color}',
