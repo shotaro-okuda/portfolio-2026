@@ -51,8 +51,8 @@ export const semanticLight = {
 
 export const semanticDark = {
   primary: {
-    color: '{indigo.400}',
-    hoverColor: '{indigo.300}',
+    color: '{indigo.300}',
+    hoverColor: '{indigo.400}',
     activeColor: '{indigo.200}',
     contrastColor: '{zinc.950}',
     subtleBackground: '{indigo.950}',

@@ -342,8 +342,8 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --ds-primary-color: var(--ds-indigo-400);
-    --ds-primary-hover-color: var(--ds-indigo-300);
+    --ds-primary-color: var(--ds-indigo-300);
+    --ds-primary-hover-color: var(--ds-indigo-400);
     --ds-primary-active-color: var(--ds-indigo-200);
     --ds-primary-contrast-color: var(--ds-zinc-950);
     --ds-primary-subtle-background: var(--ds-indigo-950);
@@ -366,8 +366,8 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ds-primary-color: var(--ds-indigo-400);
-  --ds-primary-hover-color: var(--ds-indigo-300);
+  --ds-primary-color: var(--ds-indigo-300);
+  --ds-primary-hover-color: var(--ds-indigo-400);
   --ds-primary-active-color: var(--ds-indigo-200);
   --ds-primary-contrast-color: var(--ds-zinc-950);
   --ds-primary-subtle-background: var(--ds-indigo-950);
