@@ -55,7 +55,7 @@
 }
 .ds-dialog__title {
   font-size: var(--ds-font-size-lg);
-  font-weight: var(--ds-font-weight-bold);
+  font-weight: var(--ds-font-weight-semibold);
 }
 .ds-dialog__close {
   display: inline-flex;

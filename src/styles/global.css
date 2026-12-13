@@ -2,6 +2,10 @@
 @import "./tokens.generated.css";
 @import "./mantle.css";
 
+/* IBM Plex Sans JP（自前配信）。使う太さだけ読み込む: 本文 400 / 見出し・強調 600 */
+@import "@fontsource/ibm-plex-sans-jp/400.css";
+@import "@fontsource/ibm-plex-sans-jp/600.css";
+
 /* トークン → Tailwind ユーティリティ（bg-bg, text-fg, text-muted, border-border …） */
 @theme inline {
   --color-bg: var(--ds-surface-background);
@@ -20,7 +24,23 @@
     background: var(--ds-surface-background);
     color: var(--ds-text-color);
     font-family: var(--ds-font-sans);
+    font-weight: var(--ds-font-weight-regular);
+    /* 全テキストで半角約物（halt）。子要素へ継承される */
+    font-feature-settings: var(--ds-font-feature-settings);
     line-height: var(--ds-line-height-normal);
+  }
+
+  /* 見出し・強調は 600（Tailwind の preflight は継承に戻すため明示する） */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  b,
+  strong,
+  th {
+    font-weight: var(--ds-font-weight-semibold);
   }
 
   :focus-visible {

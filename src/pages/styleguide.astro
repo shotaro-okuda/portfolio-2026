@@ -56,13 +56,13 @@ const sizes = Object.entries(primitive.fontSize);
   <Header siteName={site.name} nav={site.nav} />
   <main id="main">
   <Container class="py-12">
-    <h1 class="text-4xl font-bold">Style Guide</h1>
+    <h1 class="text-4xl font-semibold">Style Guide</h1>
     <p class="mt-2 text-muted">
       トークンは 3 層構造: primitive → semantic → component。すべて CSS 変数（--ds-*）。
     </p>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">Primitive: color</h2>
+      <h2 class="mb-4 text-2xl font-semibold">Primitive: color</h2>
       {palettes.map((name) => (
         <div class="mb-4">
           <div class="mb-1 text-sm text-muted">{name}</div>
@@ -79,7 +79,7 @@ const sizes = Object.entries(primitive.fontSize);
     </section>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">Semantic（テーマ切替で変わる）</h2>
+      <h2 class="mb-4 text-2xl font-semibold">Semantic（テーマ切替で変わる）</h2>
       <div class="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {semanticSwatches.map(([token, label]) => (
           <div class="text-xs text-muted">
@@ -91,7 +91,7 @@ const sizes = Object.entries(primitive.fontSize);
     </section>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">Typography</h2>
+      <h2 class="mb-4 text-2xl font-semibold">Typography</h2>
       <div class="space-y-1">
         {sizes.map(([key, value]) => (
           <div style={`font-size: ${value}`}>
@@ -102,7 +102,7 @@ const sizes = Object.entries(primitive.fontSize);
     </section>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">Button</h2>
+      <h2 class="mb-4 text-2xl font-semibold">Button</h2>
       <div class="flex flex-wrap items-center gap-3">
         <Button>Primary</Button>
         <Button variant="secondary">Secondary</Button>
@@ -118,7 +118,7 @@ const sizes = Object.entries(primitive.fontSize);
     </section>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">Tag</h2>
+      <h2 class="mb-4 text-2xl font-semibold">Tag</h2>
       <div class="flex flex-wrap gap-2">
         <Tag>Neutral</Tag>
         <Tag severity="primary">Primary</Tag>
@@ -128,7 +128,7 @@ const sizes = Object.entries(primitive.fontSize);
     </section>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">Card</h2>
+      <h2 class="mb-4 text-2xl font-semibold">Card</h2>
       <div class="grid gap-4 sm:grid-cols-2">
         <Card title="Static card">本文のサンプルです。</Card>
         <Card title="Link card" href="#">
@@ -139,7 +139,7 @@ const sizes = Object.entries(primitive.fontSize);
     </section>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">Link / Icon</h2>
+      <h2 class="mb-4 text-2xl font-semibold">Link / Icon</h2>
       <p>
         <Link href="#">内部リンク</Link> ・
         <Link href="https://example.com" external>外部リンク</Link>
@@ -155,7 +155,7 @@ const sizes = Object.entries(primitive.fontSize);
     </section>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">Avatar / Divider</h2>
+      <h2 class="mb-4 text-2xl font-semibold">Avatar / Divider</h2>
       <div class="flex items-center gap-3">
         <Avatar name="Taro" size="sm" />
         <Avatar name="Taro" />
@@ -165,7 +165,7 @@ const sizes = Object.entries(primitive.fontSize);
     </section>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">Timeline</h2>
+      <h2 class="mb-4 text-2xl font-semibold">Timeline</h2>
       <Timeline>
         <TimelineItem date="2024 – 現在" title="ポジション名（仮）">担当した内容の説明がここに入ります。</TimelineItem>
         <TimelineItem date="2021 – 2024" title="ポジション名（仮）">担当した内容の説明がここに入ります。</TimelineItem>
@@ -174,7 +174,7 @@ const sizes = Object.entries(primitive.fontSize);
     </section>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">Form</h2>
+      <h2 class="mb-4 text-2xl font-semibold">Form</h2>
       <form class="grid max-w-md gap-4" onsubmit="return false">
         <FormField id="sg-name" label="お名前" required>
           <Input id="sg-name" name="name" placeholder="山田 太郎" required />
@@ -194,7 +194,7 @@ const sizes = Object.entries(primitive.fontSize);
     </section>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">Interactive（Mantle UI 試験導入）</h2>
+      <h2 class="mb-4 text-2xl font-semibold">Interactive（Mantle UI 試験導入）</h2>
       <p class="mb-4 text-sm text-muted">
         Dialog と Tabs は Mantle UI（unstyled）。見た目は自前のトークンで当てています。
       </p>
@@ -214,7 +214,7 @@ const sizes = Object.entries(primitive.fontSize);
     </section>
 
     <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">SectionHeading</h2>
+      <h2 class="mb-4 text-2xl font-semibold">SectionHeading</h2>
       <SectionHeading eyebrow="Works" title="制作実績" description="見出しと補足文の組み合わせです。" />
     </section>
   </Container>

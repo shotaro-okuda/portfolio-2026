@@ -152,8 +152,9 @@
   --ds-radius-lg: 0.75rem;
   --ds-radius-xl: 1rem;
   --ds-radius-full: 9999px;
-  --ds-font-sans: ui-sans-serif, system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  --ds-font-sans: 'IBM Plex Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
   --ds-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ds-font-feature-settings: "halt" 1;
   --ds-font-size-xs: 0.75rem;
   --ds-font-size-sm: 0.875rem;
   --ds-font-size-base: 1rem;
@@ -164,8 +165,7 @@
   --ds-font-size-4xl: 2.25rem;
   --ds-font-size-5xl: 3rem;
   --ds-font-weight-regular: 400;
-  --ds-font-weight-medium: 500;
-  --ds-font-weight-bold: 700;
+  --ds-font-weight-semibold: 600;
   --ds-line-height-tight: 1.25;
   --ds-line-height-normal: 1.6;
   --ds-container-max: 64rem;
@@ -195,7 +195,7 @@
   --ds-shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
   --ds-button-gap: var(--ds-space-2);
   --ds-button-radius: var(--ds-radius-md);
-  --ds-button-font-weight: var(--ds-font-weight-medium);
+  --ds-button-font-weight: var(--ds-font-weight-semibold);
   --ds-button-border-width: 1px;
   --ds-button-padding-x: var(--ds-space-4);
   --ds-button-padding-y: var(--ds-space-2);
@@ -241,7 +241,7 @@
   --ds-tag-padding-x: var(--ds-space-3);
   --ds-tag-padding-y: var(--ds-space-1);
   --ds-tag-font-size: var(--ds-font-size-xs);
-  --ds-tag-font-weight: var(--ds-font-weight-medium);
+  --ds-tag-font-weight: var(--ds-font-weight-semibold);
   --ds-tag-neutral-background: var(--ds-surface-sunken);
   --ds-tag-neutral-color: var(--ds-text-muted-color);
   --ds-tag-primary-background: var(--ds-primary-subtle-background);
@@ -257,7 +257,7 @@
   --ds-header-background: var(--ds-surface-background);
   --ds-header-border-color: var(--ds-surface-border-color);
   --ds-header-gap: var(--ds-space-6);
-  --ds-header-brand-font-weight: var(--ds-font-weight-bold);
+  --ds-header-brand-font-weight: var(--ds-font-weight-semibold);
   --ds-header-link-color: var(--ds-text-muted-color);
   --ds-header-link-hover-color: var(--ds-text-color);
   --ds-header-link-active-color: var(--ds-text-color);
@@ -285,7 +285,7 @@
   --ds-avatar-lg: 6rem;
   --ds-avatar-background: var(--ds-primary-subtle-background);
   --ds-avatar-color: var(--ds-primary-subtle-color);
-  --ds-avatar-font-weight: var(--ds-font-weight-bold);
+  --ds-avatar-font-weight: var(--ds-font-weight-semibold);
   --ds-divider-color: var(--ds-surface-border-color);
   --ds-divider-margin: var(--ds-space-8);
   --ds-timeline-gap: var(--ds-space-8);
@@ -299,7 +299,7 @@
   --ds-form-field-gap: var(--ds-space-1);
   --ds-form-field-label-color: var(--ds-text-color);
   --ds-form-field-label-font-size: var(--ds-font-size-sm);
-  --ds-form-field-label-font-weight: var(--ds-font-weight-medium);
+  --ds-form-field-label-font-weight: var(--ds-font-weight-semibold);
   --ds-form-field-hint-color: var(--ds-text-muted-color);
   --ds-form-field-error-color: var(--ds-danger-color);
   --ds-input-background: var(--ds-surface-raised);
