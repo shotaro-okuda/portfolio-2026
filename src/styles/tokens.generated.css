@@ -339,31 +339,7 @@
   --ds-checkbox-gap: var(--ds-space-2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --ds-primary-color: var(--ds-indigo-300);
-    --ds-primary-hover-color: var(--ds-indigo-400);
-    --ds-primary-active-color: var(--ds-indigo-200);
-    --ds-primary-contrast-color: var(--ds-zinc-950);
-    --ds-primary-subtle-background: var(--ds-indigo-950);
-    --ds-primary-subtle-color: var(--ds-indigo-300);
-    --ds-surface-background: var(--ds-zinc-950);
-    --ds-surface-raised: var(--ds-zinc-900);
-    --ds-surface-sunken: #000000;
-    --ds-surface-border-color: var(--ds-zinc-800);
-    --ds-surface-hover-background: var(--ds-zinc-800);
-    --ds-text-color: var(--ds-zinc-50);
-    --ds-text-muted-color: var(--ds-zinc-400);
-    --ds-success-background: var(--ds-green-950);
-    --ds-success-color: var(--ds-green-300);
-    --ds-danger-background: var(--ds-red-950);
-    --ds-danger-color: var(--ds-red-300);
-    --ds-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-    --ds-shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
-  }
-}
-
+/* 既定はライト。ダークはユーザーが切り替えた場合のみ（OS 設定には追従しない） */
 :root[data-theme='dark'] {
   color-scheme: dark;
   --ds-primary-color: var(--ds-indigo-300);
