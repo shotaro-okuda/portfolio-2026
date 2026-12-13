@@ -1,15 +1,19 @@
 ---
-import { type IconName, icons } from './icons.ts';
+import { loadIcon } from './icons.ts';
 
 interface Props {
-  name: IconName;
+  /** Material Symbols (Rounded) の名前。例: menu, close, mail, open_in_new。ブランドは github */
+  name: string;
+  /** 塗りつぶし版（Material Symbols の FILL=1） */
+  fill?: boolean;
   size?: number;
   /** 装飾なら省略（aria-hidden）。意味を持つ場合のみ指定 */
   label?: string;
   class?: string;
 }
 
-const { name, size = 20, label, class: className } = Astro.props;
+const { name, fill = false, size = 20, label, class: className } = Astro.props;
+const icon = loadIcon(name, fill);
 ---
 
 <svg
@@ -17,15 +21,11 @@ const { name, size = 20, label, class: className } = Astro.props;
   class={className}
   width={size}
   height={size}
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+  viewBox={icon.viewBox}
+  fill="currentColor"
   role={label ? 'img' : undefined}
   aria-label={label}
   aria-hidden={label ? undefined : 'true'}
   focusable="false"
-  set:html={icons[name]}
+  set:html={icon.body}
 />

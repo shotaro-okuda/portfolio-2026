@@ -1,14 +1,55 @@
-/** 24x24 / stroke ベースのアイコン（Lucide 互換の形）。必要になったら追加する。 */
-export const icons = {
-  github:
-    '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
-  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-  external:
-    '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
-  menu: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
-  close: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',
-  check: '<path d="M20 6 9 17l-5-5"/>',
-  'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-} as const;
+/**
+ * アイコンの読み込み（ビルド時・サーバー側のみ）。
+ *
+ * - 名前は Google の Material Symbols（Rounded / weight 400）のファイル名と同じ。
+ *   例: menu, close, mail, arrow_forward, open_in_new（一覧: https://fonts.google.com/icons?icon.style=Rounded）
+ * - Material Symbols にないブランドロゴは Simple Icons（CC0）から。現在は github のみ。
+ * - 使ったアイコンの SVG だけが HTML に埋め込まれる（フォントや JS は配信しない）。
+ *
+ * ライセンス: Material Symbols = Apache-2.0 / Simple Icons = CC0-1.0
+ */
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { siGithub } from 'simple-icons';
 
-export type IconName = keyof typeof icons;
+export interface IconData {
+  viewBox: string;
+  /** <svg> の中身（path など） */
+  body: string;
+}
+
+/** Material Symbols にないブランドロゴ。必要になったら追加する。 */
+const brandIcons: Record<string, IconData> = {
+  github: { viewBox: '0 0 24 24', body: `<path d="${siGithub.path}"/>` },
+};
+
+const require = createRequire(`${process.cwd()}/package.json`);
+const cache = new Map<string, IconData>();
+
+export function loadIcon(name: string, fill = false): IconData {
+  // ファイル名に使うため、許可する文字を絞る（パス操作の防止）
+  if (!/^[a-z0-9_]+$/.test(name)) {
+    throw new Error(`Icon: 不正なアイコン名です: "${name}"`);
+  }
+  if (name in brandIcons) return brandIcons[name] as IconData;
+
+  const key = fill ? `${name}-fill` : name;
+  const cached = cache.get(key);
+  if (cached) return cached;
+
+  let file: string;
+  try {
+    file = require.resolve(`@material-symbols/svg-400/rounded/${key}.svg`);
+  } catch {
+    throw new Error(
+      `Icon: Material Symbols (Rounded) に "${key}" がありません。名前を確認してください。`,
+    );
+  }
+
+  const svg = readFileSync(file, 'utf8');
+  const viewBox = svg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 -960 960 960';
+  const body = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  const data = { viewBox, body };
+  cache.set(key, data);
+  return data;
+}

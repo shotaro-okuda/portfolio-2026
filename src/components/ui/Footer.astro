@@ -1,11 +1,10 @@
 ---
 import Container from './Container.astro';
 import Icon from './Icon.astro';
-import type { IconName } from './icons.ts';
 
 interface Props {
   name: string;
-  links?: readonly { label: string; href: string; icon?: IconName }[];
+  links?: readonly { label: string; href: string; icon?: string }[];
 }
 
 const { name, links = [] } = Astro.props;

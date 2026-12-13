@@ -19,7 +19,7 @@ const { href, external = false, class: className, ...rest } = Astro.props;
   {...rest}
 >
   <slot />
-  {external && <Icon name="external" size={14} />}
+  {external && <Icon name="open_in_new" size={14} />}
   {external && <span class="sr-only">（新しいタブで開きます）</span>}
 </a>
 
