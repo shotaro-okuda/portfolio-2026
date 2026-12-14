@@ -54,6 +54,8 @@ const Tag = href ? 'a' : 'button';
     font-size: var(--ds-button-font-size);
     font-weight: var(--ds-button-font-weight);
     line-height: var(--ds-line-height-tight);
+    /* フォントの上下の余白を除き、文字を高さの中央に置く（未対応ブラウザは従来どおり） */
+    text-box: trim-both cap alphabetic;
     text-decoration: none;
     cursor: pointer;
     color: var(--_color);

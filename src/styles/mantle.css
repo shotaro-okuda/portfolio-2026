@@ -13,6 +13,7 @@
   font-size: var(--ds-button-font-size);
   font-weight: var(--ds-button-font-weight);
   line-height: var(--ds-line-height-tight);
+  text-box: trim-both cap alphabetic;
   color: var(--ds-button-primary-color);
   cursor: pointer;
   background: var(--ds-button-primary-background);
