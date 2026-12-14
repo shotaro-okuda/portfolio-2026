@@ -62,7 +62,7 @@ draft: false
 | [Tailwind CSS](https://tailwindcss.com/) | スタイリング。カラーパレットの値も Tailwind のものを使用 | MIT |
 | [Mantle UI](https://github.com/Mantle-UI/mantle-ui) | Dialog / Tabs(PrimeReact v10 のコミュニティ派生版) | MIT |
 | [React](https://react.dev/) | Mantle UI を動かすために利用 | MIT |
-| [IBM Plex Sans JP](https://fonts.google.com/specimen/IBM+Plex+Sans+JP) | Webフォント。[Fontsource](https://fontsource.org/) 経由で自前配信 | SIL OFL 1.1 |
+| [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) | Webフォント。[Fontsource](https://fontsource.org/) 経由で自前配信 | SIL OFL 1.1 |
 | [Material Symbols](https://fonts.google.com/icons)(Rounded / weight 400) | アイコン(SVG を `@material-symbols/svg-400` から利用) | Apache 2.0 |
 | [Simple Icons](https://simpleicons.org/) | ブランドロゴ(GitHub) | CC0 1.0 |
 

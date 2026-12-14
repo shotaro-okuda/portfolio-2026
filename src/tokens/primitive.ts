@@ -185,7 +185,7 @@ export const primitive = {
   },
   font: {
     // 先頭が使えない場合は OS ごとの日本語ゴシックへ順に落とし、最後に総称 sans-serif
-    sans: "'IBM Plex Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif",
+    sans: "'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif",
     mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
     // 約物（、。「」（）など）を半角に詰める OpenType の halt（Alternate Half Widths）
     featureSettings: '"halt" 1',

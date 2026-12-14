@@ -2,9 +2,9 @@
 @import "./tokens.generated.css";
 @import "./mantle.css";
 
-/* IBM Plex Sans JP（自前配信）。使う太さだけ読み込む: 本文 400 / 見出し・強調 600 */
-@import "@fontsource/ibm-plex-sans-jp/400.css";
-@import "@fontsource/ibm-plex-sans-jp/600.css";
+/* Noto Sans JP（自前配信）。使う太さだけ読み込む: 本文 400 / 見出し・強調 600 */
+@import "@fontsource/noto-sans-jp/400.css";
+@import "@fontsource/noto-sans-jp/600.css";
 
 /* トークン → Tailwind ユーティリティ（bg-bg, text-fg, text-muted, border-border …） */
 @theme inline {
