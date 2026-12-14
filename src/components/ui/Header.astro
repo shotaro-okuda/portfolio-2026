@@ -31,6 +31,8 @@ const pathname = Astro.url.pathname;
           aria-controls="site-nav"
           aria-expanded="false"
           aria-label="メニューを開く"
+          data-tooltip="メニューを開く"
+          data-tooltip-align="end"
         >
           <Icon name="menu" />
         </button>
@@ -47,7 +49,9 @@ const pathname = Astro.url.pathname;
     if (!header || !button) return;
     header.dataset.open = String(open);
     button.setAttribute('aria-expanded', String(open));
-    button.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    const label = open ? 'メニューを閉じる' : 'メニューを開く';
+    button.setAttribute('aria-label', label);
+    button.setAttribute('data-tooltip', label);
   };
 
   button?.addEventListener('click', () => setOpen(header?.dataset.open !== 'true'));

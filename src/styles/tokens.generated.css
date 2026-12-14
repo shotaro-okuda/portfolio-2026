@@ -334,6 +334,14 @@
   --ds-tabs-color: var(--ds-text-muted-color);
   --ds-tabs-active-color: var(--ds-text-color);
   --ds-tabs-active-border-color: var(--ds-primary-color);
+  --ds-tooltip-background: var(--ds-text-color);
+  --ds-tooltip-color: var(--ds-surface-background);
+  --ds-tooltip-radius: var(--ds-radius-sm);
+  --ds-tooltip-padding-x: var(--ds-space-2);
+  --ds-tooltip-padding-y: var(--ds-space-1);
+  --ds-tooltip-font-size: var(--ds-font-size-xs);
+  --ds-tooltip-offset: var(--ds-space-2);
+  --ds-tooltip-z-index: 20;
   --ds-checkbox-size: 1.125rem;
   --ds-checkbox-accent-color: var(--ds-primary-color);
   --ds-checkbox-gap: var(--ds-space-2);

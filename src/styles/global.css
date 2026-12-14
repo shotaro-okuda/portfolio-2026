@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./tokens.generated.css";
 @import "./mantle.css";
+@import "./tooltip.css";
 
 /* Noto Sans JP（自前配信）。使う太さだけ読み込む: 本文 400 / 見出し・強調 600 */
 @import "@fontsource/noto-sans-jp/400.css";

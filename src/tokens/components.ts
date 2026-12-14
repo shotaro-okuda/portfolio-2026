@@ -177,6 +177,16 @@ export const components = {
     activeColor: '{text.color}',
     activeBorderColor: '{primary.color}',
   },
+  tooltip: {
+    background: '{text.color}',
+    color: '{surface.background}',
+    radius: '{radius.sm}',
+    paddingX: '{space.2}',
+    paddingY: '{space.1}',
+    fontSize: '{fontSize.xs}',
+    offset: '{space.2}',
+    zIndex: '20',
+  },
   checkbox: {
     size: '1.125rem',
     accentColor: '{primary.color}',

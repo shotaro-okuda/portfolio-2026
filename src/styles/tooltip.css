@@ -1,0 +1,53 @@
+/*
+ * ツールチップ。アイコンのみのボタンなど、ラベルが見えない要素に付ける。
+ *
+ *   <button aria-label="メニューを開く" data-tooltip="メニューを開く">…</button>
+ *
+ * - 文言は data-tooltip（aria-label と同じ文言にする）
+ * - 既定は要素の下・中央。画面端で見切れる場合は data-tooltip-align="end"（右端を揃える）
+ * - hover（マウス）と focus-visible（キーボード）で表示。タッチ端末では hover では出さない
+ */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + var(--ds-tooltip-offset));
+  left: 50%;
+  z-index: var(--ds-tooltip-z-index);
+  padding: var(--ds-tooltip-padding-y) var(--ds-tooltip-padding-x);
+  font-size: var(--ds-tooltip-font-size);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-tight);
+  white-space: nowrap;
+  color: var(--ds-tooltip-color);
+  background: var(--ds-tooltip-background);
+  border-radius: var(--ds-tooltip-radius);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition:
+    opacity var(--ds-transition-duration),
+    visibility var(--ds-transition-duration);
+}
+
+[data-tooltip][data-tooltip-align='end']::after {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  [data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+  }
+}
