@@ -8,6 +8,10 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## UI / Design
+
+UI・スタイル・コンポーネント・アイコンを実装・変更する前に、必ずプロジェクトスキル `design-rules`（`.claude/skills/design-rules/SKILL.md`）を確認し、そのルールとチェックリストに従うこと。新しいデザインルールが決まったら、そのスキルに追記する。
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
