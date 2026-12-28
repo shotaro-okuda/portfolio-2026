@@ -168,7 +168,7 @@
   --ds-font-weight-semibold: 600;
   --ds-line-height-tight: 1.25;
   --ds-line-height-normal: 1.6;
-  --ds-container-max: 64rem;
+  --ds-container-max: 75rem;
   --ds-focus-ring-width: 2px;
   --ds-focus-ring-style: solid;
   --ds-focus-ring-color: var(--ds-primary-color);

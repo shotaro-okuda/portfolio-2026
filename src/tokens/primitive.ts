@@ -210,6 +210,6 @@ export const primitive = {
     normal: '1.6',
   },
   container: {
-    max: '64rem',
+    max: '75rem',
   },
 } as const;
