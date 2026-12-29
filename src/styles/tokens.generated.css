@@ -174,11 +174,11 @@
   --ds-focus-ring-color: var(--ds-primary-color);
   --ds-focus-ring-offset: 2px;
   --ds-transition-duration: 150ms;
-  --ds-primary-color: var(--ds-green-700);
-  --ds-primary-hover-color: var(--ds-green-600);
-  --ds-primary-active-color: var(--ds-green-800);
-  --ds-primary-subtle-background: var(--ds-green-50);
-  --ds-primary-subtle-color: var(--ds-green-700);
+  --ds-primary-color: var(--ds-teal-700);
+  --ds-primary-hover-color: var(--ds-teal-600);
+  --ds-primary-active-color: var(--ds-teal-800);
+  --ds-primary-subtle-background: var(--ds-teal-50);
+  --ds-primary-subtle-color: var(--ds-teal-700);
   --ds-primary-contrast-color: #ffffff;
   --ds-surface-background: var(--ds-zinc-50);
   --ds-surface-raised: #ffffff;
@@ -361,11 +361,11 @@
 /* 既定はライト。ダークはユーザーが切り替えた場合のみ（OS 設定には追従しない） */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ds-primary-color: var(--ds-green-300);
-  --ds-primary-hover-color: var(--ds-green-400);
-  --ds-primary-active-color: var(--ds-green-200);
-  --ds-primary-subtle-background: var(--ds-green-950);
-  --ds-primary-subtle-color: var(--ds-green-300);
+  --ds-primary-color: var(--ds-teal-300);
+  --ds-primary-hover-color: var(--ds-teal-400);
+  --ds-primary-active-color: var(--ds-teal-200);
+  --ds-primary-subtle-background: var(--ds-teal-950);
+  --ds-primary-subtle-color: var(--ds-teal-300);
   --ds-primary-contrast-color: var(--ds-zinc-950);
   --ds-surface-background: var(--ds-zinc-950);
   --ds-surface-raised: var(--ds-zinc-900);
@@ -382,7 +382,7 @@
   --ds-shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
 }
 
-/* プライマリカラーの色相（ヘッダーのパレットで切替。既定は green） */
+/* プライマリカラーの色相（ヘッダーのパレットで切替。既定は teal） */
 :root[data-primary='red'] {
   --ds-primary-color: var(--ds-red-700);
   --ds-primary-hover-color: var(--ds-red-600);
@@ -425,19 +425,19 @@
   --ds-primary-subtle-background: var(--ds-yellow-950);
   --ds-primary-subtle-color: var(--ds-yellow-300);
 }
-:root[data-primary='teal'] {
-  --ds-primary-color: var(--ds-teal-700);
-  --ds-primary-hover-color: var(--ds-teal-600);
-  --ds-primary-active-color: var(--ds-teal-800);
-  --ds-primary-subtle-background: var(--ds-teal-50);
-  --ds-primary-subtle-color: var(--ds-teal-700);
+:root[data-primary='green'] {
+  --ds-primary-color: var(--ds-green-700);
+  --ds-primary-hover-color: var(--ds-green-600);
+  --ds-primary-active-color: var(--ds-green-800);
+  --ds-primary-subtle-background: var(--ds-green-50);
+  --ds-primary-subtle-color: var(--ds-green-700);
 }
-:root[data-theme='dark'][data-primary='teal'] {
-  --ds-primary-color: var(--ds-teal-300);
-  --ds-primary-hover-color: var(--ds-teal-400);
-  --ds-primary-active-color: var(--ds-teal-200);
-  --ds-primary-subtle-background: var(--ds-teal-950);
-  --ds-primary-subtle-color: var(--ds-teal-300);
+:root[data-theme='dark'][data-primary='green'] {
+  --ds-primary-color: var(--ds-green-300);
+  --ds-primary-hover-color: var(--ds-green-400);
+  --ds-primary-active-color: var(--ds-green-200);
+  --ds-primary-subtle-background: var(--ds-green-950);
+  --ds-primary-subtle-color: var(--ds-green-300);
 }
 :root[data-primary='cyan'] {
   --ds-primary-color: var(--ds-cyan-700);

@@ -34,7 +34,7 @@
     visibility var(--ds-transition-duration);
 }
 
-[data-tooltip][data-tooltip-align='end']::after {
+[data-tooltip][data-tooltip-align="end"]::after {
   right: 0;
   left: auto;
   transform: none;

@@ -17,7 +17,7 @@ UI を実装・変更する前にこのファイルを読み、最後にチェ�
 
 ## 1.5 プライマリカラー（色相はユーザーが変更できる）
 
-- プライマリは既定が green。ヘッダーのパレットボタンで色相を変えられる（`data-primary` 属性 + localStorage）。
+- プライマリは既定が teal。ヘッダーのパレットボタンで色相を変えられる（`data-primary` 属性 + localStorage）。
 - どの色相でも明度（レベル）は同じ: ライトは `color=700 / hover=600 / active=800 / subtle背景=50`、ダークは `300 / 400 / 200 / 950`。定義は `src/tokens/semantic.ts` の `primaryLevels`。
 - 部品では `--ds-primary-*`（または `bg-primary` など）だけを使う。`green` や `indigo` などの色相をコンポーネントに直接書かない。
 - 色相を足す・減らすときは `semantic.ts` の `primaryHues` を変え、`PrimaryColorPicker.astro` の `labels` も合わせる。

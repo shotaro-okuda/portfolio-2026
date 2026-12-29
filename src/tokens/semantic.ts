@@ -34,7 +34,7 @@ export const primaryHues = [
   'pink',
 ] as const;
 export type PrimaryHue = (typeof primaryHues)[number];
-export const defaultPrimaryHue: PrimaryHue = 'green';
+export const defaultPrimaryHue: PrimaryHue = 'teal';
 
 const primaryLevels = {
   light: { color: 700, hoverColor: 600, activeColor: 800, subtleBackground: 50, subtleColor: 700 },
