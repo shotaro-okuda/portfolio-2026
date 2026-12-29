@@ -254,7 +254,9 @@
   --ds-link-hover-color: var(--ds-primary-hover-color);
   --ds-link-underline-offset: 0.2em;
   --ds-header-height: 4rem;
-  --ds-header-background: var(--ds-surface-background);
+  --ds-header-background: color-mix(in srgb, var(--ds-surface-background) 70%, transparent);
+  --ds-header-solid-background: var(--ds-surface-background);
+  --ds-header-blur: 12px;
   --ds-header-border-color: var(--ds-surface-border-color);
   --ds-header-gap: var(--ds-space-6);
   --ds-header-brand-font-weight: var(--ds-font-weight-semibold);

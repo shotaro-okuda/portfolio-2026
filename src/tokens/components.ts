@@ -72,7 +72,10 @@ export const components = {
   },
   header: {
     height: '4rem',
-    background: '{surface.background}',
+    // グラスモーフィズム: 背景色を半透明にし、後ろをぼかす（ライト/ダークは surface.background に追従）
+    background: 'color-mix(in srgb, {surface.background} 70%, transparent)',
+    solidBackground: '{surface.background}',
+    blur: '12px',
     borderColor: '{surface.borderColor}',
     gap: '{space.6}',
     brandFontWeight: '{fontWeight.semibold}',
