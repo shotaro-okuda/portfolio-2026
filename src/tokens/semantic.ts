@@ -15,14 +15,48 @@ export const semanticCommon = {
   },
 } as const;
 
+/**
+ * プライマリカラーの色相。ユーザーがヘッダーのパレットから選ぶ。
+ * どの色相でも使う明度（レベル）は同じ（ライト: color=700 / ダーク: color=300 など）。
+ * 既定の色相は semanticLight / semanticDark に直接入れ、それ以外は build-tokens.ts が
+ * `[data-primary='red']` などの上書きとして出力する。
+ */
+export const primaryHues = [
+  'red',
+  'orange',
+  'yellow',
+  'green',
+  'teal',
+  'cyan',
+  'blue',
+  'indigo',
+  'purple',
+  'pink',
+] as const;
+export type PrimaryHue = (typeof primaryHues)[number];
+export const defaultPrimaryHue: PrimaryHue = 'green';
+
+const primaryLevels = {
+  light: { color: 700, hoverColor: 600, activeColor: 800, subtleBackground: 50, subtleColor: 700 },
+  dark: { color: 300, hoverColor: 400, activeColor: 200, subtleBackground: 950, subtleColor: 300 },
+} as const;
+
+/** 色相 × モードから、色相に依存する primary トークンを組み立てる（contrastColor は色相に依存しない） */
+export function primaryByHue(mode: 'light' | 'dark', hue: PrimaryHue) {
+  const l = primaryLevels[mode];
+  return {
+    color: `{${hue}.${l.color}}`,
+    hoverColor: `{${hue}.${l.hoverColor}}`,
+    activeColor: `{${hue}.${l.activeColor}}`,
+    subtleBackground: `{${hue}.${l.subtleBackground}}`,
+    subtleColor: `{${hue}.${l.subtleColor}}`,
+  };
+}
+
 export const semanticLight = {
   primary: {
-    color: '{indigo.700}',
-    hoverColor: '{indigo.600}',
-    activeColor: '{indigo.800}',
+    ...primaryByHue('light', defaultPrimaryHue),
     contrastColor: '#ffffff',
-    subtleBackground: '{indigo.50}',
-    subtleColor: '{indigo.700}',
   },
   surface: {
     background: '{zinc.50}',
@@ -51,12 +85,8 @@ export const semanticLight = {
 
 export const semanticDark = {
   primary: {
-    color: '{indigo.300}',
-    hoverColor: '{indigo.400}',
-    activeColor: '{indigo.200}',
+    ...primaryByHue('dark', defaultPrimaryHue),
     contrastColor: '{zinc.950}',
-    subtleBackground: '{indigo.950}',
-    subtleColor: '{indigo.300}',
   },
   surface: {
     background: '{zinc.950}',

@@ -190,6 +190,17 @@ export const components = {
     offset: '{space.2}',
     zIndex: '20',
   },
+  colorPicker: {
+    background: '{surface.raised}',
+    borderColor: '{surface.borderColor}',
+    radius: '{radius.lg}',
+    shadow: '{shadow.md}',
+    padding: '{space.3}',
+    gap: '{space.2}',
+    swatchSize: '1.5rem',
+    columns: '5',
+    zIndex: '20',
+  },
   checkbox: {
     size: '1.125rem',
     accentColor: '{primary.color}',

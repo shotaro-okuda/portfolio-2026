@@ -15,6 +15,13 @@ UI を実装・変更する前にこのファイルを読み、最後にチェ�
 - 部品固有の値は `src/tokens/components.ts` に追加し、`pnpm tokens` で `src/styles/tokens.generated.css` を再生成する。`tokens.generated.css` は直接編集しない。
 - ライト/ダークで色を変えたいときは semantic 層だけを変える。コンポーネント側に `[data-theme='dark']` の分岐を書かない。
 
+## 1.5 プライマリカラー（色相はユーザーが変更できる）
+
+- プライマリは既定が green。ヘッダーのパレットボタンで色相を変えられる（`data-primary` 属性 + localStorage）。
+- どの色相でも明度（レベル）は同じ: ライトは `color=700 / hover=600 / active=800 / subtle背景=50`、ダークは `300 / 400 / 200 / 950`。定義は `src/tokens/semantic.ts` の `primaryLevels`。
+- 部品では `--ds-primary-*`（または `bg-primary` など）だけを使う。`green` や `indigo` などの色相をコンポーネントに直接書かない。
+- 色相を足す・減らすときは `semantic.ts` の `primaryHues` を変え、`PrimaryColorPicker.astro` の `labels` も合わせる。
+
 ## 2. テーマ
 
 - 既定はライト。OS のダーク設定には追従しない。ダークはユーザーが切り替えたときだけ（`data-theme='dark'`）。

@@ -174,12 +174,12 @@
   --ds-focus-ring-color: var(--ds-primary-color);
   --ds-focus-ring-offset: 2px;
   --ds-transition-duration: 150ms;
-  --ds-primary-color: var(--ds-indigo-700);
-  --ds-primary-hover-color: var(--ds-indigo-600);
-  --ds-primary-active-color: var(--ds-indigo-800);
+  --ds-primary-color: var(--ds-green-700);
+  --ds-primary-hover-color: var(--ds-green-600);
+  --ds-primary-active-color: var(--ds-green-800);
+  --ds-primary-subtle-background: var(--ds-green-50);
+  --ds-primary-subtle-color: var(--ds-green-700);
   --ds-primary-contrast-color: #ffffff;
-  --ds-primary-subtle-background: var(--ds-indigo-50);
-  --ds-primary-subtle-color: var(--ds-indigo-700);
   --ds-surface-background: var(--ds-zinc-50);
   --ds-surface-raised: #ffffff;
   --ds-surface-sunken: var(--ds-zinc-100);
@@ -344,6 +344,15 @@
   --ds-tooltip-font-size: var(--ds-font-size-xs);
   --ds-tooltip-offset: var(--ds-space-2);
   --ds-tooltip-z-index: 20;
+  --ds-color-picker-background: var(--ds-surface-raised);
+  --ds-color-picker-border-color: var(--ds-surface-border-color);
+  --ds-color-picker-radius: var(--ds-radius-lg);
+  --ds-color-picker-shadow: var(--ds-shadow-md);
+  --ds-color-picker-padding: var(--ds-space-3);
+  --ds-color-picker-gap: var(--ds-space-2);
+  --ds-color-picker-swatch-size: 1.5rem;
+  --ds-color-picker-columns: 5;
+  --ds-color-picker-z-index: 20;
   --ds-checkbox-size: 1.125rem;
   --ds-checkbox-accent-color: var(--ds-primary-color);
   --ds-checkbox-gap: var(--ds-space-2);
@@ -352,12 +361,12 @@
 /* 既定はライト。ダークはユーザーが切り替えた場合のみ（OS 設定には追従しない） */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ds-primary-color: var(--ds-indigo-300);
-  --ds-primary-hover-color: var(--ds-indigo-400);
-  --ds-primary-active-color: var(--ds-indigo-200);
+  --ds-primary-color: var(--ds-green-300);
+  --ds-primary-hover-color: var(--ds-green-400);
+  --ds-primary-active-color: var(--ds-green-200);
+  --ds-primary-subtle-background: var(--ds-green-950);
+  --ds-primary-subtle-color: var(--ds-green-300);
   --ds-primary-contrast-color: var(--ds-zinc-950);
-  --ds-primary-subtle-background: var(--ds-indigo-950);
-  --ds-primary-subtle-color: var(--ds-indigo-300);
   --ds-surface-background: var(--ds-zinc-950);
   --ds-surface-raised: var(--ds-zinc-900);
   --ds-surface-sunken: #000000;
@@ -371,4 +380,132 @@
   --ds-danger-color: var(--ds-red-300);
   --ds-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --ds-shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+}
+
+/* プライマリカラーの色相（ヘッダーのパレットで切替。既定は green） */
+:root[data-primary='red'] {
+  --ds-primary-color: var(--ds-red-700);
+  --ds-primary-hover-color: var(--ds-red-600);
+  --ds-primary-active-color: var(--ds-red-800);
+  --ds-primary-subtle-background: var(--ds-red-50);
+  --ds-primary-subtle-color: var(--ds-red-700);
+}
+:root[data-theme='dark'][data-primary='red'] {
+  --ds-primary-color: var(--ds-red-300);
+  --ds-primary-hover-color: var(--ds-red-400);
+  --ds-primary-active-color: var(--ds-red-200);
+  --ds-primary-subtle-background: var(--ds-red-950);
+  --ds-primary-subtle-color: var(--ds-red-300);
+}
+:root[data-primary='orange'] {
+  --ds-primary-color: var(--ds-orange-700);
+  --ds-primary-hover-color: var(--ds-orange-600);
+  --ds-primary-active-color: var(--ds-orange-800);
+  --ds-primary-subtle-background: var(--ds-orange-50);
+  --ds-primary-subtle-color: var(--ds-orange-700);
+}
+:root[data-theme='dark'][data-primary='orange'] {
+  --ds-primary-color: var(--ds-orange-300);
+  --ds-primary-hover-color: var(--ds-orange-400);
+  --ds-primary-active-color: var(--ds-orange-200);
+  --ds-primary-subtle-background: var(--ds-orange-950);
+  --ds-primary-subtle-color: var(--ds-orange-300);
+}
+:root[data-primary='yellow'] {
+  --ds-primary-color: var(--ds-yellow-700);
+  --ds-primary-hover-color: var(--ds-yellow-600);
+  --ds-primary-active-color: var(--ds-yellow-800);
+  --ds-primary-subtle-background: var(--ds-yellow-50);
+  --ds-primary-subtle-color: var(--ds-yellow-700);
+}
+:root[data-theme='dark'][data-primary='yellow'] {
+  --ds-primary-color: var(--ds-yellow-300);
+  --ds-primary-hover-color: var(--ds-yellow-400);
+  --ds-primary-active-color: var(--ds-yellow-200);
+  --ds-primary-subtle-background: var(--ds-yellow-950);
+  --ds-primary-subtle-color: var(--ds-yellow-300);
+}
+:root[data-primary='teal'] {
+  --ds-primary-color: var(--ds-teal-700);
+  --ds-primary-hover-color: var(--ds-teal-600);
+  --ds-primary-active-color: var(--ds-teal-800);
+  --ds-primary-subtle-background: var(--ds-teal-50);
+  --ds-primary-subtle-color: var(--ds-teal-700);
+}
+:root[data-theme='dark'][data-primary='teal'] {
+  --ds-primary-color: var(--ds-teal-300);
+  --ds-primary-hover-color: var(--ds-teal-400);
+  --ds-primary-active-color: var(--ds-teal-200);
+  --ds-primary-subtle-background: var(--ds-teal-950);
+  --ds-primary-subtle-color: var(--ds-teal-300);
+}
+:root[data-primary='cyan'] {
+  --ds-primary-color: var(--ds-cyan-700);
+  --ds-primary-hover-color: var(--ds-cyan-600);
+  --ds-primary-active-color: var(--ds-cyan-800);
+  --ds-primary-subtle-background: var(--ds-cyan-50);
+  --ds-primary-subtle-color: var(--ds-cyan-700);
+}
+:root[data-theme='dark'][data-primary='cyan'] {
+  --ds-primary-color: var(--ds-cyan-300);
+  --ds-primary-hover-color: var(--ds-cyan-400);
+  --ds-primary-active-color: var(--ds-cyan-200);
+  --ds-primary-subtle-background: var(--ds-cyan-950);
+  --ds-primary-subtle-color: var(--ds-cyan-300);
+}
+:root[data-primary='blue'] {
+  --ds-primary-color: var(--ds-blue-700);
+  --ds-primary-hover-color: var(--ds-blue-600);
+  --ds-primary-active-color: var(--ds-blue-800);
+  --ds-primary-subtle-background: var(--ds-blue-50);
+  --ds-primary-subtle-color: var(--ds-blue-700);
+}
+:root[data-theme='dark'][data-primary='blue'] {
+  --ds-primary-color: var(--ds-blue-300);
+  --ds-primary-hover-color: var(--ds-blue-400);
+  --ds-primary-active-color: var(--ds-blue-200);
+  --ds-primary-subtle-background: var(--ds-blue-950);
+  --ds-primary-subtle-color: var(--ds-blue-300);
+}
+:root[data-primary='indigo'] {
+  --ds-primary-color: var(--ds-indigo-700);
+  --ds-primary-hover-color: var(--ds-indigo-600);
+  --ds-primary-active-color: var(--ds-indigo-800);
+  --ds-primary-subtle-background: var(--ds-indigo-50);
+  --ds-primary-subtle-color: var(--ds-indigo-700);
+}
+:root[data-theme='dark'][data-primary='indigo'] {
+  --ds-primary-color: var(--ds-indigo-300);
+  --ds-primary-hover-color: var(--ds-indigo-400);
+  --ds-primary-active-color: var(--ds-indigo-200);
+  --ds-primary-subtle-background: var(--ds-indigo-950);
+  --ds-primary-subtle-color: var(--ds-indigo-300);
+}
+:root[data-primary='purple'] {
+  --ds-primary-color: var(--ds-purple-700);
+  --ds-primary-hover-color: var(--ds-purple-600);
+  --ds-primary-active-color: var(--ds-purple-800);
+  --ds-primary-subtle-background: var(--ds-purple-50);
+  --ds-primary-subtle-color: var(--ds-purple-700);
+}
+:root[data-theme='dark'][data-primary='purple'] {
+  --ds-primary-color: var(--ds-purple-300);
+  --ds-primary-hover-color: var(--ds-purple-400);
+  --ds-primary-active-color: var(--ds-purple-200);
+  --ds-primary-subtle-background: var(--ds-purple-950);
+  --ds-primary-subtle-color: var(--ds-purple-300);
+}
+:root[data-primary='pink'] {
+  --ds-primary-color: var(--ds-pink-700);
+  --ds-primary-hover-color: var(--ds-pink-600);
+  --ds-primary-active-color: var(--ds-pink-800);
+  --ds-primary-subtle-background: var(--ds-pink-50);
+  --ds-primary-subtle-color: var(--ds-pink-700);
+}
+:root[data-theme='dark'][data-primary='pink'] {
+  --ds-primary-color: var(--ds-pink-300);
+  --ds-primary-hover-color: var(--ds-pink-400);
+  --ds-primary-active-color: var(--ds-pink-200);
+  --ds-primary-subtle-background: var(--ds-pink-950);
+  --ds-primary-subtle-color: var(--ds-pink-300);
 }

@@ -1,6 +1,7 @@
 ---
 import Container from './Container.astro';
 import Icon from './Icon.astro';
+import PrimaryColorPicker from './PrimaryColorPicker.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
@@ -24,6 +25,7 @@ const pathname = Astro.url.pathname;
       </nav>
 
       <div class="ds-header__actions">
+        <PrimaryColorPicker />
         <ThemeToggle />
         <button
           type="button"

@@ -1,0 +1,128 @@
+---
+import { defaultPrimaryHue, type PrimaryHue, primaryHues } from '../../tokens/index.ts';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+
+/** 色相の表示名（ツールチップ・aria-label 用） */
+const labels: Record<PrimaryHue, string> = {
+  red: '赤',
+  orange: 'オレンジ',
+  yellow: '黄',
+  green: '緑',
+  teal: 'ティール',
+  cyan: 'シアン',
+  blue: '青',
+  indigo: 'インディゴ',
+  purple: '紫',
+  pink: 'ピンク',
+};
+const columns = 5;
+const hues = [...primaryHues];
+---
+
+<div class="ds-picker" data-default={defaultPrimaryHue}>
+  <Button
+    variant="secondary"
+    size="sm"
+    class="ds-picker__toggle"
+    aria-label="テーマカラーを変更"
+    aria-expanded="false"
+    aria-controls="primary-picker-panel"
+    data-tooltip="テーマカラーを変更"
+    data-tooltip-align="end"
+  >
+    <Icon name="palette" />
+  </Button>
+
+  <div id="primary-picker-panel" class="ds-picker__panel" role="group" aria-label="テーマカラー" hidden>
+    {hues.map((hue, i) => (
+      <button
+        type="button"
+        class="ds-picker__swatch"
+        data-hue={hue}
+        aria-label={labels[hue]}
+        aria-pressed="false"
+        data-tooltip={labels[hue]}
+        data-tooltip-align={i % columns === columns - 1 ? 'end' : undefined}
+        style={`--_light: var(--ds-${hue}-700); --_dark: var(--ds-${hue}-300);`}
+      />
+    ))}
+  </div>
+</div>
+
+<script>
+  const picker = document.querySelector<HTMLElement>('.ds-picker');
+  const toggle = picker?.querySelector<HTMLButtonElement>('.ds-picker__toggle');
+  const panel = picker?.querySelector<HTMLElement>('.ds-picker__panel');
+  const swatches = picker?.querySelectorAll<HTMLButtonElement>('.ds-picker__swatch') ?? [];
+  const root = document.documentElement;
+
+  const current = () => root.dataset.primary ?? picker?.dataset.default;
+  const sync = () => {
+    for (const s of swatches) s.setAttribute('aria-pressed', String(s.dataset.hue === current()));
+  };
+  const setOpen = (open: boolean) => {
+    if (!toggle || !panel) return;
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  sync();
+
+  toggle?.addEventListener('click', () => setOpen(Boolean(panel?.hidden)));
+  for (const s of swatches) {
+    s.addEventListener('click', () => {
+      const hue = s.dataset.hue;
+      if (!hue) return;
+      root.dataset.primary = hue;
+      localStorage.setItem('primary', hue);
+      sync();
+    });
+  }
+  // 外側クリック・Esc で閉じる
+  document.addEventListener('click', (e) => {
+    if (panel && !panel.hidden && !picker?.contains(e.target as Node)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel && !panel.hidden) {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+</script>
+
+<style is:global>
+  .ds-picker { position: relative; }
+  /* パネルを開いている間は、トグルのツールチップがパネルに被らないよう隠す */
+  .ds-picker__toggle[aria-expanded='true']::after { display: none; }
+  .ds-picker__panel {
+    position: absolute;
+    top: calc(100% + var(--ds-space-2));
+    right: 0;
+    z-index: var(--ds-color-picker-z-index);
+    display: grid;
+    grid-template-columns: repeat(var(--ds-color-picker-columns), var(--ds-color-picker-swatch-size));
+    gap: var(--ds-color-picker-gap);
+    padding: var(--ds-color-picker-padding);
+    background: var(--ds-color-picker-background);
+    border: 1px solid var(--ds-color-picker-border-color);
+    border-radius: var(--ds-color-picker-radius);
+    box-shadow: var(--ds-color-picker-shadow);
+  }
+  .ds-picker__panel[hidden] { display: none; }
+  .ds-picker__swatch {
+    width: var(--ds-color-picker-swatch-size);
+    height: var(--ds-color-picker-swatch-size);
+    padding: 0;
+    cursor: pointer;
+    background: var(--_light);
+    border: 0;
+    border-radius: var(--ds-radius-full);
+  }
+  :root[data-theme='dark'] .ds-picker__swatch { background: var(--_dark); }
+  /* 選択中は、パネル色の隙間＋文字色のリングで示す */
+  .ds-picker__swatch[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 2px var(--ds-color-picker-background),
+      0 0 0 4px var(--ds-text-color);
+  }
+</style>
